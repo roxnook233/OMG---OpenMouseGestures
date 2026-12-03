@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>OMG - OpenMouseGestures 설정</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div class="header-intro">
+      <div class="brand"><img class="brand-icon" src="icons/icon256.png" width="76" height="76" alt="" aria-hidden="true"><span id="brandName">OMG - OpenMouseGestures</span></div>
+      <h1 id="heroTitle">로컬 저장 · 외부 서버 전송 없음</h1>
+      <p id="heroSubtitle" class="muted">우클릭을 누른 채 움직이고, 놓으면 실행됩니다.</p>
+      <span id="privacyNote" class="privacy">개인정보 보호 중심 · 다국어 지원</span>
+      </div>
+      <aside class="header-support" aria-labelledby="supportTitle" aria-describedby="supportHelp supportPrivacy">
+        <h2 id="supportTitle">개발 후원</h2>
+        <p id="supportHelp" class="sr-only"></p>
+        <div id="supportLinks" class="support-links" hidden></div>
+        <p id="supportPending" class="small muted" hidden>후원 페이지 준비 중입니다.</p>
+        <p id="supportPrivacy" class="sr-only"></p>
+      </aside>
+    </header>
+
+    <form id="settingsForm">
+      <fieldset id="controls" disabled>
+        <legend class="sr-only">Mouse gesture settings</legend>
+        <section aria-labelledby="basicTitle">
+          <div class="section-heading"><h2 id="basicTitle">기본 설정</h2><span id="enabledBadge" class="badge">불러오는 중</span></div>
+          <label class="check primary-check"><span><strong id="enabledLabel">마우스 제스처 사용</strong><small id="enabledHelp">필요할 때 잠시 꺼둘 수 있습니다.</small></span><input id="enabled" type="checkbox" role="switch"></label>
+          <div class="sensitivity">
+            <label for="threshold"><strong id="thresholdLabel">인식 거리</strong><span class="value"><output id="thresholdValue" for="threshold">24</output> px</span></label>
+            <input id="threshold" type="range" min="10" max="80" value="24" aria-describedby="thresholdHelp">
+            <div class="range-labels" aria-hidden="true"><span id="thresholdShort">짧은 움직임에도 반응</span><span id="thresholdLong">큰 움직임에 반응</span></div>
+            <p id="thresholdHelp" class="small">손떨림으로 오작동하면 거리를 늘려보세요. 기본값은 24 px입니다.</p>
+          </div>
+          <label class="check"><span id="showTrailLabel">마우스 궤적 표시</span><input id="showTrail" type="checkbox"></label>
+          <label class="check"><span id="showHintLabel">실행할 동작 미리 보기</span><input id="showHint" type="checkbox"></label>
+          <label class="setting-row" for="language"><span><strong id="languageLabel">언어</strong><small id="languageHelp">자동은 Chrome 언어를 따릅니다. 여기서 직접 바꿀 수도 있습니다.</small></span><select id="language"></select></label>
+        </section>
+
+        <aside class="tips" aria-label="Usage tips">
+          <strong id="tipsTitle">안심하고 사용하세요</strong>
+          <p id="tips1"><kbd>Esc</kbd>로 제스처 취소 · <kbd>Shift</kbd> + 우클릭으로 기본 메뉴 열기</p>
+          <p id="tips2">입력창에서는 제스처가 시작되지 않습니다. 가볍게 우클릭하면 평소처럼 메뉴가 열립니다.</p>
+        </aside>
+
+        <section aria-labelledby="customTitle">
+          <div class="section-heading">
+            <h2 id="customTitle">사용자 제스처</h2>
+            <button id="addCustom" type="button" aria-expanded="false" aria-controls="customEditor">마우스 제스처 추가</button>
+          </div>
+          <p id="customIntro" class="muted">마우스로 그린 모양에 실행할 동작을 지정합니다. 동작으로 키보드 단축키를 보낼 수도 있습니다. 브라우저 예약 단축키와 실제 키 입력을 요구하는 웹사이트는 일부 제한됩니다.</p>
+          <div id="customEditor" class="custom-editor" hidden>
+            <p id="drawInstructions" class="small">아래 영역에서 오른쪽 버튼을 누른 채 마우스 제스처를 그리세요.</p>
+            <div id="drawArea" role="img" aria-label="제스처 그리기 영역" aria-describedby="drawInstructions">
+              <span id="drawPrompt">우클릭으로 모양 그리기</span>
+              <span id="recordedShape" hidden></span>
+              <svg id="drawStroke" aria-hidden="true" hidden><polyline fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+            </div>
+            <p id="recordedDirections" class="recorded-directions" aria-live="polite" hidden></p>
+            <p id="drawStatus" class="small" role="status"></p>
+            <div id="customFields" class="custom-fields">
+              <label><span id="customNameLabel">제스처 이름</span><input id="customName" type="text" maxlength="40" placeholder="예: 지그재그"></label>
+              <label><span id="customActionLabel">실행 동작</span><select id="customAction"></select></label>
+            </div>
+            <div id="shortcutActionFields" hidden>
+              <div class="shortcut-editor">
+                <button id="recordOutputShortcut" type="button" class="secondary" aria-pressed="false">실행할 단축키 기록</button>
+                <output id="outputShortcutValue" aria-live="polite" hidden></output>
+              </div>
+              <p id="outputShortcutHelp" class="small muted">Chrome이 먼저 처리하는 키는 기록되지 않을 수 있습니다. 새 탭 열기, 새로고침, 전체 화면 전환은 실행 동작에서 바로 선택할 수 있습니다.</p>
+            </div>
+            <div class="buttons">
+              <button id="saveCustom" type="button">제스처 저장</button>
+              <button id="editBuiltin" type="button" hidden>동작 설정으로 이동</button>
+              <button id="clearCustom" type="button" class="secondary" hidden>그림 지우기</button>
+              <button id="cancelCustom" type="button" class="secondary">취소</button>
+            </div>
+          </div>
+          <ul id="customList" class="custom-list" aria-label="Saved custom gestures"></ul>
+          <div class="backup-panel" aria-labelledby="backupTitle">
+            <h3 id="backupTitle">사용자 제스처 백업</h3>
+            <p id="backupHelp" class="small muted"></p>
+            <div class="buttons">
+              <button id="backupExport" type="button" class="secondary">백업 저장</button>
+              <button id="backupImport" type="button" class="secondary">백업 불러오기</button>
+              <input id="backupFile" type="file" accept=".json,application/json" hidden>
+            </div>
+            <p id="backupStatus" class="small" role="status" aria-live="polite" hidden></p>
+          </div>
+        </section>
+
+        <section aria-labelledby="gesturesTitle">
+          <h2 id="gesturesTitle">제스처 동작</h2>
+          <p id="gesturesIntro" class="muted">좌우로 이전·다음 페이지로 이동하고, 위아래로 스크롤합니다. 직각 제스처로 탭을 조작하고, 원을 그려 새로고침할 수 있습니다.</p>
+          <div id="gestureList"></div>
+        </section>
+      </fieldset>
+      <footer class="save-bar">
+        <p id="status" role="status" aria-live="polite">설정을 불러오는 중입니다…</p>
+        <div class="buttons"><button id="save" type="button" hidden>다시 시도</button><button id="reset" type="button" class="secondary" disabled>기본값으로 복원</button></div>
+      </footer>
+    </form>
+    <p id="limitation" class="small limitation">Chrome 내부 페이지(chrome://), Chrome 웹 스토어 및 일부 보호된 페이지에서는 사용할 수 없습니다. 확장 프로그램을 업데이트한 뒤에는 사용 중인 웹페이지를 새로고침하세요.</p>
+    <footer class="project-footer" aria-labelledby="contactTitle">
+      <h2 id="contactTitle">프로젝트 및 문의</h2>
+      <div class="contact-links">
+        <a href="https://github.com/roxnook233/OMG---OpenMouseGestures" target="_blank" rel="noopener noreferrer" id="repositoryLink">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 17h16M9 7l-2 3 2 3m6-6 2 3-2 3"/></svg>
+          <span id="repositoryLabel">GitHub 저장소</span>
+        </a>
+        <a href="mailto:roxnook233@gmail.com" id="emailLink">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span><span id="emailLabel">이메일 문의</span> <bdi>roxnook233@gmail.com</bdi></span>
+        </a>
+      </div>
+    </footer>
+  </main>
+  <script src="stroke.js"></script>
+  <script src="i18n.js"></script>
+  <script src="settings.js"></script>
+  <script src="gestures.js"></script>
+  <script src="support.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
